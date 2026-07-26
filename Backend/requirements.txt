@@ -1,0 +1,54 @@
+# FastAPI & Server
+fastapi==0.115.6
+uvicorn[standard]==0.34.0
+python-multipart==0.0.18
+
+# Database
+sqlalchemy==2.0.36
+asyncpg==0.30.0
+alembic==1.14.1
+
+# Auth & Security
+python-jose[cryptography]==3.3.0
+passlib[bcrypt]==1.7.4
+bcrypt==4.2.1
+
+# Validation & Serialization
+pydantic==2.8.2
+pydantic-core==2.20.1
+pydantic-settings==2.7.0
+email-validator==2.2.0
+
+# File Processing
+python-docx==1.1.2
+openpyxl==3.1.5
+PyPDF2==3.0.1
+pandas==2.2.0
+
+# Utilities
+httpx==0.28.1
+python-dateutil==2.9.0
+uuid6==2024.7.10
+
+# CORS
+starlette==0.41.3
+
+# Logging
+loguru==0.7.3
+
+# Testing
+pytest==7.4.3
+pytest-asyncio==0.21.1
+
+# Document processing & AI
+PyPDF2==3.0.1
+# openai 1.55+ required for httpx 0.28 (Client no longer accepts proxies=)
+openai==1.60.2
+# Agentic orchestration (contract ingestion graph, optional HITL branches)
+langgraph==0.2.59
+langchain-core==0.3.31
+
+# Azure Services
+azure-storage-blob==12.19.0
+azure-ai-documentintelligence==1.0.2
+azure-identity==1.15.0

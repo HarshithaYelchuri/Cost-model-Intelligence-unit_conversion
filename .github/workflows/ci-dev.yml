@@ -1,0 +1,133 @@
+name: CI (dev PR)
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [dev]
+  pull_request:
+    branches: [dev]
+
+concurrency:
+  group: ci-dev-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: true
+
+jobs:
+  secret-scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Secret scan
+        uses: trufflesecurity/trufflehog@v3.63.5
+        with:
+          path: .
+          fail: true
+
+  lint:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: 'pip'
+          cache-dependency-path: Backend/requirements.txt
+      - name: Install deps
+        run: |
+          python -m pip install --upgrade pip
+          pip install ruff
+      - name: Ruff lint
+        run: ruff check Backend
+
+  type-check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: 'pip'
+          cache-dependency-path: Backend/requirements.txt
+      - name: Install deps
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r Backend/requirements.txt
+          pip install mypy
+      - name: Mypy
+        env:
+          PYTHONPATH: Backend
+        run: mypy Backend
+
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      PYTHONPATH: Backend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: 'pip'
+          cache-dependency-path: Backend/requirements.txt
+      - name: Install deps
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r Backend/requirements.txt
+          pip install pytest pytest-cov
+      - name: Pytest with coverage
+        working-directory: Backend
+        run: |
+          pytest --maxfail=1 --disable-warnings \
+            --cov=app --cov-report=xml \
+            --junitxml=reports/junit.xml
+          coverage report --fail-under=70
+      - name: Upload test artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-artifacts
+          path: |
+            Backend/coverage.xml
+            Backend/reports/junit.xml
+
+  notify:
+    needs: [secret-scan, lint, type-check, tests]
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Comment on PR with CI summary
+        uses: actions/github-script@v7
+        env:
+          SECRET_SCAN: ${{ needs.secret-scan.result }}
+          LINT: ${{ needs.lint.result }}
+          TYPE_CHECK: ${{ needs.type-check.result }}
+          TESTS: ${{ needs.tests.result }}
+        with:
+          script: |
+            const results = {
+              secret_scan: process.env.SECRET_SCAN,
+              lint: process.env.LINT,
+              type_check: process.env.TYPE_CHECK,
+              tests: process.env.TESTS,
+            };
+            const overallSuccess = Object.values(results).every(r => r === 'success' || r === 'skipped');
+            const status = overallSuccess ? '✅ CI passed' : '❌ CI failed';
+            const body = [
+              `${status} for PR #${context.issue.number}`,
+              '',
+              'Required checks:',
+              `- Secret scan: ${results.secret_scan}`,
+              `- Lint: ${results.lint}`,
+              `- Type-check: ${results.type_check}`,
+              `- Tests (coverage gate included): ${results.tests}`,
+              '',
+              'Artifacts: coverage.xml and junit.xml uploaded as test-artifacts.'
+            ].join('\n');
+            github.rest.issues.createComment({
+              issue_number: context.issue.number,
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              body,
+            });

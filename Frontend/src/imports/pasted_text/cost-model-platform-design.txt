@@ -1,0 +1,369 @@
+Design a complete enterprise SaaS UI system and product interface for a platform called “Cost Model Platform”.
+The platform automates vendor contract management and cost model validation using AI.
+The design style should follow a Stripe Dashboard + Linear minimal polish aesthetic:
+clean
+minimal
+professional
+high information density
+subtle shadows
+excellent typography
+enterprise-grade tables and analytics
+Use Tailwind + shadcn/ui design patterns (Radix primitives).
+Generate:
+Design System
+Component Library
+Layout System
+All 27 Application Screens
+All screens must support responsive layouts and collapsible navigation.
+Layout Requirements
+Create a persistent application layout:
+LEFT SIDEBAR
+
+TOP NAVBAR
+
+MAIN CONTENT AREA
+Sidebar must be collapsible.
+Expanded width: 240px
+
+Collapsed width: 72px
+Sidebar Structure
+Sidebar contains navigation modules with icons.
+Order:
+Dashboard
+
+Vendors
+
+Products
+
+Ingredients
+
+Contracts
+
+Cost Models
+
+Validation
+
+Analytics
+
+System
+
+Settings
+Important rule:
+The User Profile must be placed at the bottom-left of the sidebar.
+Profile section contains:
+Avatar
+
+User Name
+
+Role
+
+Dropdown menu
+Dropdown menu includes:
+Profile
+
+Settings
+
+Logout
+When sidebar collapses:
+avatar remains visible
+profile expands on hover
+Top Navigation Bar
+Include:
+Platform logo + name
+
+Global Search (⌘K shortcut)
+
+Notification bell with badge
+
+User quick actions
+Search should support:
+vendors
+
+contracts
+
+cost models
+
+reports
+Color System (Semantic)
+Primary brand color:
+
+Indigo #4F46E5
+Accent color:
+
+Teal #14B8A6
+AI automation color:
+
+Purple #8B5CF6
+Status colors:
+Success #16A34A
+
+Warning #D97706
+
+Danger #DC2626
+
+Info #0284C7
+Light Theme
+Background #F8FAFC
+
+Surface #FFFFFF
+
+Muted Surface #F1F5F9
+Border #E2E8F0
+Text Primary #0F172A
+
+Text Secondary #475569
+
+Text Muted #94A3B8
+Dark Theme
+Background #0B1220
+
+Surface #111827
+
+Muted Surface #1F2937
+Border #334155
+Text Primary #F8FAFC
+
+Text Secondary #CBD5F5
+
+Text Muted #94A3B8
+Light theme should be default.
+
+Dark theme should be available for power users.
+Typography
+Use Inter font.
+Hierarchy:
+Page title
+
+Section header
+
+Body text
+
+Caption text
+Use clear enterprise spacing.
+Core Components to Generate
+Sidebar Navigation
+
+Top Navigation Bar
+
+Breadcrumbs
+
+KPI Cards
+
+Status Badges
+
+Data Tables
+
+Search + Filter Bars
+
+Dropdown Selectors
+
+Form Inputs
+
+Upload Drag-and-Drop
+
+Wizard Step Indicator
+
+Progress Bars
+
+Charts
+
+Donut Charts
+
+Line Charts
+
+Heatmaps
+
+Notifications
+
+Modal Dialogs
+
+Toast Alerts
+Tables
+Enterprise-grade tables should include:
+sortable columns
+
+filters
+
+pagination
+
+row hover states
+
+status badges
+
+bulk actions
+AI UX Components
+Confidence badges:
+Green ≥ 80%
+
+Amber 60–79%
+
+Red < 60%
+AI explanation panels
+Clause citation links
+Discrepancy explanation drawers
+Responsive Design Rules
+Design layouts for:
+Desktop (1440px)
+
+Laptop (1280px)
+
+Tablet (768px)
+Rules:
+Sidebar collapses automatically on smaller screens.
+Tables become scrollable.
+Cards stack vertically.
+Charts resize responsively.
+Upload wizards remain centered.
+Application Screens (27)
+Generate the following screens:
+Authentication
+
+1 Login / SSO
+Dashboard
+
+2 Main Dashboard
+Vendors
+
+3 Vendor List
+
+4 Vendor Profile
+
+5 Add / Edit Vendor
+Products
+
+6 Product Catalog
+
+7 Product Detail
+
+8 Add / Edit Product
+Ingredients
+
+9 Ingredient Master List
+
+10 Add / Edit Ingredient
+
+11 Bill of Materials (BOM)
+Contracts
+
+12 Contract List
+
+13 Contract Detail
+
+14 Upload Contract
+
+15 HITL Review Interface
+
+16 Contract PDF Viewer
+Cost Models
+
+17 Cost Model List
+
+18 Upload Cost Model
+
+19 Cost Model Detail
+Validation
+
+20 Validation Report List
+
+21 Validation Report Detail
+
+22 Contract Clause Viewer
+Analytics
+
+23 Analytics Dashboard
+
+24 Market Price Tracker
+System
+
+25 System Monitor
+
+26 Alerts & Job Log
+
+27 Settings
+Critical Screen Designs
+Design these with extra detail:
+HITL Review Interface
+
+Side-by-side layout:
+
+PDF viewer left
+
+AI extracted terms right
+Validation Report Detail
+
+Line item table
+
+Discrepancy explanation panel
+
+Approve / Reject actions
+Upload Cost Model
+
+3-step wizard:
+
+Select
+
+Upload
+
+Preview
+Analytics Dashboard
+
+Compliance trend chart
+
+Vendor performance table
+
+Variance heatmap
+Dashboard Widgets
+KPI Cards:
+Cost Models Pending
+
+Approved This Month
+
+Flagged This Month
+
+Avg Validation Time
+Pending Actions Panel
+Validation Status Donut Chart
+Recent Activity Feed
+Quick Upload Button
+Interactions
+Hover states
+
+Animated dropdowns
+
+Accordion panels
+
+Inline editing
+
+Expandable table rows
+Buttons should have:
+hover
+
+focus
+
+disabled
+
+loading states
+Auto Layout
+All components must use Figma Auto Layout.
+Spacing should follow 8px grid system.
+Components should be reusable.
+Deliverables
+Create:
+Design Tokens
+
+Light + Dark themes
+
+Component Library
+
+Page Templates
+
+All 27 Screens
+Organize Figma file into pages:
+1 Design System
+
+2 Components
+
+3 Layouts
+
+4 Application Screens
+ 

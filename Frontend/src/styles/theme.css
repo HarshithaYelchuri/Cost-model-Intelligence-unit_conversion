@@ -1,0 +1,310 @@
+/**
+ * Design tokens — Modern Fintech UI (Clean + Premium)
+ */
+
+ @custom-variant dark (&:is(.dark *));
+
+ .scrollbar-none::-webkit-scrollbar {
+   display: none;
+ }
+ 
+ /* Scrollbar */
+ * {
+   scrollbar-width: thin;
+   scrollbar-color: transparent transparent;
+ }
+ 
+ *:hover {
+   scrollbar-color: #CBD5E1 transparent;
+ }
+ 
+ .dark *:hover {
+   scrollbar-color: #475569 transparent;
+ }
+ 
+ *::-webkit-scrollbar {
+   width: 8px;
+   height: 8px;
+ }
+ 
+ *::-webkit-scrollbar-track {
+   background: transparent;
+ }
+ 
+ *::-webkit-scrollbar-thumb {
+   background: transparent;
+   border-radius: 4px;
+ }
+ 
+ *:hover::-webkit-scrollbar-thumb {
+   background: #CBD5E1;
+ }
+ 
+ .dark *:hover::-webkit-scrollbar-thumb {
+   background: #475569;
+ }
+ 
+ *::-webkit-scrollbar-thumb:hover {
+   background: #94A3B8;
+ }
+ 
+ .dark *::-webkit-scrollbar-thumb:hover {
+   background: #64748B;
+ }
+ 
+ /* =========================
+    LIGHT MODE
+ ========================= */
+ :root {
+   --font-size: 14px;
+ 
+   --background: #F8FAFC;
+   --foreground: #0F172A;
+ 
+   --card: #FFFFFF;
+   --card-foreground: #0F172A;
+ 
+   --popover: #FFFFFF;
+   --popover-foreground: #0F172A;
+ 
+   --primary: #2563EB;
+   --primary-foreground: #FFFFFF;
+ 
+   --secondary: #F1F5F9;
+   --secondary-foreground: #0F172A;
+ 
+   --muted: #F8FAFC;
+   --muted-foreground: #64748B;
+ 
+   --accent: #22C55E;
+   --accent-foreground: #FFFFFF;
+ 
+   --destructive: #EF4444;
+   --destructive-foreground: #FFFFFF;
+ 
+   --border: #E5E7EB;
+   --input: #D1D5DB;
+   --input-background: #FFFFFF;
+   --switch-background: #CBD5F5;
+ 
+   --font-weight-medium: 500;
+   --font-weight-normal: 400;
+ 
+   --ring: #2563EB;
+ 
+   --chart-1: #2563EB;
+   --chart-2: #60A5FA;
+   --chart-3: #94A3B8;
+   --chart-4: #22C55E;
+   --chart-5: #EF4444;
+ 
+   --radius: 0.6rem;
+ 
+   --sidebar: #FFFFFF;
+   --sidebar-foreground: #0F172A;
+   --sidebar-primary: #2563EB;
+   --sidebar-primary-foreground: #FFFFFF;
+   --sidebar-accent: #EFF6FF;
+   --sidebar-accent-foreground: #2563EB;
+   --sidebar-border: #E5E7EB;
+   --sidebar-ring: #2563EB;
+ 
+   --success: #16A34A;
+   --warning: #F59E0B;
+   --danger: #EF4444;
+   --info: #3B82F6;
+ 
+   --ai-purple: #6366F1;
+ 
+   --primary-light: #DBEAFE;
+   --primary-lighter: #EFF6FF;
+   --primary-dark: #1D4ED8;
+   --primary-hover: #1D4ED8;
+ 
+   --muted-light: #94A3B8;
+   --text-muted: #64748B;
+ 
+   --elevated: #FFFFFF;
+ }
+ 
+ /* =========================
+    DARK MODE
+ ========================= */
+ .dark {
+   --background: #0B1220;
+   --foreground: #F1F5F9;
+ 
+   --card: #111827;
+   --card-foreground: #F1F5F9;
+ 
+   --popover: #111827;
+   --popover-foreground: #F1F5F9;
+ 
+   --primary: #3B82F6;
+   --primary-foreground: #FFFFFF;
+ 
+   --secondary: #1F2937;
+   --secondary-foreground: #F1F5F9;
+ 
+   --muted: #1F2937;
+   --muted-foreground: #94A3B8;
+ 
+   --accent: #22C55E;
+   --accent-foreground: #052E16;
+ 
+   --destructive: #F87171;
+   --destructive-foreground: #450A0A;
+ 
+   --border: #1F2937;
+   --input: #374151;
+ 
+   --ring: #3B82F6;
+ 
+   --chart-1: #3B82F6;
+   --chart-2: #60A5FA;
+   --chart-3: #94A3B8;
+   --chart-4: #22C55E;
+   --chart-5: #F87171;
+ 
+   --sidebar: #0B1220;
+   --sidebar-foreground: #F1F5F9;
+   --sidebar-primary: #3B82F6;
+   --sidebar-primary-foreground: #FFFFFF;
+   --sidebar-accent: #1E3A8A20;
+   --sidebar-accent-foreground: #60A5FA;
+   --sidebar-border: #1F2937;
+   --sidebar-ring: #3B82F6;
+ 
+   --success: #22C55E;
+   --warning: #FBBF24;
+   --danger: #F87171;
+   --info: #3B82F6;
+ 
+   --ai-purple: #818CF8;
+ 
+   --primary-light: #1E3A8A;
+   --primary-lighter: #172554;
+   --primary-dark: #60A5FA;
+   --primary-hover: #60A5FA;
+ 
+   --muted-light: #94A3B8;
+   --text-muted: #94A3B8;
+ 
+   --elevated: #111827;
+ }
+ 
+ /* =========================
+    THEME MAPPING
+ ========================= */
+ @theme inline {
+   --color-background: var(--background);
+   --color-foreground: var(--foreground);
+   --color-card: var(--card);
+   --color-card-foreground: var(--card-foreground);
+   --color-popover: var(--popover);
+   --color-popover-foreground: var(--popover-foreground);
+   --color-primary: var(--primary);
+   --color-primary-foreground: var(--primary-foreground);
+   --color-secondary: var(--secondary);
+   --color-secondary-foreground: var(--secondary-foreground);
+   --color-muted: var(--muted);
+   --color-muted-foreground: var(--muted-foreground);
+   --color-accent: var(--accent);
+   --color-accent-foreground: var(--accent-foreground);
+   --color-destructive: var(--destructive);
+   --color-destructive-foreground: var(--destructive-foreground);
+   --color-border: var(--border);
+   --color-input: var(--input);
+   --color-input-background: var(--input-background);
+   --color-switch-background: var(--switch-background);
+   --color-ring: var(--ring);
+   --color-chart-1: var(--chart-1);
+   --color-chart-2: var(--chart-2);
+   --color-chart-3: var(--chart-3);
+   --color-chart-4: var(--chart-4);
+   --color-chart-5: var(--chart-5);
+   --color-success: var(--success);
+   --color-warning: var(--warning);
+   --color-danger: var(--danger);
+   --color-info: var(--info);
+   --color-ai-purple: var(--ai-purple);
+   --color-primary-light: var(--primary-light);
+   --color-primary-lighter: var(--primary-lighter);
+   --color-primary-dark: var(--primary-dark);
+   --color-primary-hover: var(--primary-hover);
+   --color-muted-light: var(--muted-light);
+   --color-text-muted: var(--text-muted);
+   --color-elevated: var(--elevated);
+   --radius-sm: calc(var(--radius) - 4px);
+   --radius-md: calc(var(--radius) - 2px);
+   --radius-lg: var(--radius);
+   --radius-xl: calc(var(--radius) + 4px);
+   --color-sidebar: var(--sidebar);
+   --color-sidebar-foreground: var(--sidebar-foreground);
+   --color-sidebar-primary: var(--sidebar-primary);
+   --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+   --color-sidebar-accent: var(--sidebar-accent);
+   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+   --color-sidebar-border: var(--sidebar-border);
+   --color-sidebar-ring: var(--sidebar-ring);
+ }
+ 
+ /* =========================
+    BASE STYLES
+ ========================= */
+ @layer base {
+   * {
+     @apply border-border outline-ring/50;
+   }
+ 
+   body {
+     @apply bg-background text-foreground;
+     font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+   }
+ 
+   html {
+     font-size: var(--font-size);
+   }
+ 
+   h1 {
+     font-size: 1.5rem;
+     font-weight: 600;
+     letter-spacing: -0.025em;
+   }
+ 
+   h2 {
+     font-size: 1.25rem;
+     font-weight: 600;
+     letter-spacing: -0.02em;
+   }
+ 
+   h3 {
+     font-size: 1.125rem;
+     font-weight: 500;
+   }
+ 
+   h4 {
+     font-size: 1rem;
+     font-weight: 500;
+   }
+ 
+   label {
+     font-size: 0.875rem;
+     font-weight: 500;
+   }
+ 
+   button {
+     font-size: 0.875rem;
+     font-weight: 500;
+     transition: all 0.2s ease;
+   }
+ 
+   button:hover {
+     box-shadow: 0 4px 12px rgba(37, 99, 235, 0.2);
+   }
+ 
+   input {
+     font-size: 0.875rem;
+     font-weight: var(--font-weight-normal);
+   }
+ }
