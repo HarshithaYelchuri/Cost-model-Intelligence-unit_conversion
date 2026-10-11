@@ -1,0 +1,21 @@
+{
+  "projectType": "webapp",
+  "devServer": {
+    "command": "npm",
+    "args": ["run", "dev"],
+    "url": "http://localhost:5173/"
+  },
+  "setup": [],
+  "assertions": [
+    {
+      "name": "package-json-valid",
+      "kind": "process",
+      "command": "node",
+      "args": ["-e", "require('./package.json'); console.log('valid')"],
+      "verificationMethod": "exit-code",
+      "expected": "0",
+      "timeoutSeconds": 30
+    }
+  ]
+}
+

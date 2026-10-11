@@ -91,6 +91,8 @@ class ContractResponse(BaseModel):
         default=0,
         description="Catalog products for contract.vendor_id (primary_vendor or product_vendors).",
     )
+    #The API response can be a richer representation assembled from 
+    # multiple database objects/queries, rather than simply exposing one table
     ai_confidence: Optional[int] = None
     extracted_terms: int
     file_path: Optional[str] = None
@@ -105,7 +107,7 @@ class ContractResponse(BaseModel):
     @classmethod
     def _contract_metadata_coerce(cls, v: Any) -> dict[str, Any]:
         return v if isinstance(v, dict) else {}
-
+    #means the schema can be constructed from ORM objects.
     model_config = {"from_attributes": True}
 
 
@@ -153,7 +155,7 @@ class ContractTermResponse(BaseModel):
     verified_by: Optional[UUID] = None
     verified_at: Optional[datetime] = None
     llm_enrichment: dict = Field(default_factory=dict)
-
+    #allows Pydantic to work with the configured field naming behavior
     model_config = {"from_attributes": True, "populate_by_name": True}
 
 
@@ -204,6 +206,7 @@ class ExtractedIngredientResponse(BaseModel):
         r = self.rules
         if not isinstance(r, dict):
             return None
+        #That's a schema-level computed representation
         v = r.get("allowable_change_frequency")
         if v is None:
             return None

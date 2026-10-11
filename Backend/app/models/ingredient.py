@@ -91,7 +91,7 @@ class IngredientPriceHistory(Base):
     # Relationships
     ingredient = relationship("Ingredient", back_populates="price_history")
 
-
+#This suggests the application has a concept of an ingredient that hasn't been cleanly mapped to the master ingredient list yet.
 class UnmappedIngredient(Base):
     __tablename__ = "unmapped_ingredients"
 

@@ -19,6 +19,7 @@ log = get_logger(__name__)
 
 
 @asynccontextmanager
+#defines what happens when the application starts and shuts down
 async def lifespan(app: FastAPI):
     log.info("Application startup: creating tables (dev); APP=%s DEBUG=%s", settings.APP_NAME, settings.DEBUG)
     async with engine.begin() as conn:

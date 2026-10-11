@@ -49,12 +49,15 @@ async def list_users(
 @router.get("/{user_id}/avatar")
 async def get_user_avatar(user_id: UUID, current_user: User = Depends(get_current_user)):
     """Return the user's profile photo if one was uploaded (requires auth)."""
+    #You can access your own avatar, OR an admin can access someone else's avatar.
     if user_id != current_user.id and current_user.role != "admin":
         raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail="Not allowed to view this avatar")
+    #finds the stored image.
     path = resolve_stored_avatar(user_id)
     if path is None:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="No profile photo")
     media = mimetypes.guess_type(path.name)[0] or "application/octet-stream"
+    #sends the actual image back.
     return FileResponse(path, media_type=media)
 
 
@@ -75,9 +78,11 @@ async def upload_user_avatar(
         raise NotFoundException("User", str(user_id))
 
     raw = await file.read()
+    #checks size of uploaded avatar
     if len(raw) > MAX_AVATAR_BYTES:
         raise HTTPException(status_code=status.HTTP_413_REQUEST_ENTITY_TOO_LARGE, detail="Image too large (max 2 MB)")
     try:
+        #stores avatar
         save_avatar(user_id, file.content_type, raw)
     except ValueError as e:
         raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail=str(e))
@@ -103,7 +108,7 @@ async def delete_user_avatar(
     delete_stored_avatars(user_id)
     return None
 
-
+#get specific user by user id
 @router.get("/{user_id}", response_model=UserResponse)
 async def get_user(user_id: UUID, db: AsyncSession = Depends(get_db)):
     """Get user by ID."""
@@ -134,7 +139,7 @@ async def update_user(
     new_password = update_data.pop("password", None)
     if new_password:
         user.hashed_password = hash_password(new_password)
-
+    #It also prevents a normal user from changing their own role
     if "role" in update_data and current_user.role != "admin":
         update_data.pop("role")
 
