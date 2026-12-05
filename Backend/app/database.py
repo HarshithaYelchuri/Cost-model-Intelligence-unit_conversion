@@ -7,6 +7,9 @@ engine = create_async_engine(
     settings.DATABASE_URL,
     echo=settings.LOG_SQL,
     future=True,
+    # hosted Postgres (e.g. Supabase pooler) drops idle connections; test before use and recycle old ones
+    pool_pre_ping=True,
+    pool_recycle=300,
 )
 
 AsyncSessionLocal = async_sessionmaker(engine, class_=AsyncSession, expire_on_commit=False)

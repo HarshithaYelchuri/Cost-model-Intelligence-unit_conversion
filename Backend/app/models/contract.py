@@ -246,7 +246,7 @@ class ContractExtractedIngredient(Base):
     extracted_name: Mapped[str] = mapped_column(String(255), nullable=False)
     line_category: Mapped[str | None] = mapped_column(String(100))
     extracted_code: Mapped[str | None] = mapped_column(String(50))
-    extracted_price: Mapped[float | None] = mapped_column(Numeric(10, 2))
+    extracted_price: Mapped[float | None] = mapped_column(Numeric(12, 6))
     extracted_unit: Mapped[str | None] = mapped_column(String(20))
     minimum_order_quantity: Mapped[float] = mapped_column(
         Numeric(15, 4),

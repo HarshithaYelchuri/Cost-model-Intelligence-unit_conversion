@@ -64,18 +64,17 @@ def match_contract_extracted_ingredient(
             return c
 
     # -----------------------------------
-    # ✅ STEP 2: STARTS-WITH MATCH (FALLBACK)
+    # ✅ STEP 2: STARTS-WITH MATCH (FALLBACK) — only when exactly one contract line fits,
+    # e.g. "Pineapple" must not silently pick "Pineapple Flavoring" over "Pineapple Chunks"
     # -----------------------------------
+    prefix_hits = []
     for c in ceis:
         cn = normalize_row_key_name(c.extracted_name)
-
-        if n and cn and cn.startswith(n):
-            return c
-
-        if c.matched_ingredient_name:
-            mn = normalize_row_key_name(c.matched_ingredient_name)
-            if n and mn and mn.startswith(n):
-                return c
+        mn = normalize_row_key_name(c.matched_ingredient_name) if c.matched_ingredient_name else ""
+        if n and ((cn and cn.startswith(n)) or (mn and mn.startswith(n))):
+            prefix_hits.append(c)
+    if len(prefix_hits) == 1:
+        return prefix_hits[0]
 
     # -----------------------------------
     # ❌ REMOVE EVERYTHING ELSE
@@ -247,7 +246,8 @@ async def _match_ingredient_id(db: AsyncSession, name: str) -> UUID | None:
     for ing in rows:
         if normalize_row_key_name(ing.name) == q:
             return ing.id
-    return rows[0].id if rows else None
+    # partial match is only trusted when it is unambiguous
+    return rows[0].id if len(rows) == 1 else None
 
 
 async def apply_parsed_cost_model_lines(
