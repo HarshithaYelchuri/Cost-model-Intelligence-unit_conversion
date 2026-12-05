@@ -244,7 +244,15 @@ class CostModelExcelExtractor:
         if not header_row:
             log.warning("Freight header not found")
             return
-        
+
+        # "Freight per Cs." is usually column F, but some vendor sheets put it in G
+        col_freight_per_cs = 6
+        for col_idx in range(2, ws.max_column + 1):
+            header = ws.cell(row=header_row, column=col_idx).value
+            if header and "freight per" in str(header).lower():
+                col_freight_per_cs = col_idx
+                break
+
         # Read freight rows
         row_idx = header_row + 1
         while row_idx <= ws.max_row:
@@ -263,7 +271,7 @@ class CostModelExcelExtractor:
             twenty_k = self._parse_number(ws.cell(row=row_idx, column=3).value)
             ftl = self._parse_number(ws.cell(row=row_idx, column=4).value)
             target_bracket = ws.cell(row=row_idx, column=5).value
-            freight_per_cs = self._parse_number(ws.cell(row=row_idx, column=6).value)
+            freight_per_cs = self._parse_number(ws.cell(row=row_idx, column=col_freight_per_cs).value)
             
             self.freight.append({
                 "freight_location": location_str,

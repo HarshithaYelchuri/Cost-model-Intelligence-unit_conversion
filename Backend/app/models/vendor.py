@@ -16,6 +16,7 @@ class Vendor(Base):
     )
 
     id: Mapped[uuid.UUID] = mapped_column(primary_key=True, default=uuid.uuid4)
+    #The vendor has a unique code.
     code: Mapped[str] = mapped_column(String(50), unique=True, nullable=False, index=True)
     name: Mapped[str] = mapped_column(String(255), nullable=False)
     category: Mapped[str] = mapped_column(String(100), nullable=False, index=True)
@@ -27,11 +28,13 @@ class Vendor(Base):
     country: Mapped[str | None] = mapped_column(String(100))
     contract_count: Mapped[int] = mapped_column(Integer, default=0)
     #: Period key (e.g. Apr-2026) -> BOM-aggregated spend; see ``vendor_bom_spend``.
+    #monthly intha ani
     total_spend: Mapped[dict[str, float]] = mapped_column(
         JSONB, nullable=False, server_default=text("'{}'::jsonb")
     )
     risk_score: Mapped[int] = mapped_column(Integer, default=0)
     last_activity: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    #A user can create vendors.
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=lambda: datetime.now(timezone.utc))
     created_by: Mapped[uuid.UUID | None] = mapped_column(ForeignKey("users.id", ondelete="SET NULL"))
     

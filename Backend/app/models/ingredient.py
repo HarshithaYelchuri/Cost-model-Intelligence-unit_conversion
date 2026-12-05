@@ -17,8 +17,8 @@ class Ingredient(Base):
     name: Mapped[str] = mapped_column(String(255), nullable=False, index=True)
     category: Mapped[str] = mapped_column(String(100), nullable=False, index=True)
     unit: Mapped[str] = mapped_column(String(20), nullable=False)
-    current_price: Mapped[float | None] = mapped_column(Numeric(10, 2))
-    previous_price: Mapped[float | None] = mapped_column(Numeric(10, 2))
+    current_price: Mapped[float | None] = mapped_column(Numeric(12, 6))
+    previous_price: Mapped[float | None] = mapped_column(Numeric(12, 6))
     # Month-year key (e.g. May-2026) -> last ``current_price`` before a publish for that period
     previous_prices_by_period: Mapped[dict | None] = mapped_column(
         JSONB, nullable=True, server_default=text("'{}'::jsonb")
@@ -81,7 +81,7 @@ class IngredientPriceHistory(Base):
     ingredient_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("ingredients.id", ondelete="CASCADE"), index=True)
     vendor_id: Mapped[uuid.UUID | None] = mapped_column(ForeignKey("vendors.id", ondelete="SET NULL"), index=True)
     contract_id: Mapped[uuid.UUID | None] = mapped_column(ForeignKey("contracts.id", ondelete="SET NULL"), index=True)
-    price: Mapped[float] = mapped_column(Numeric(10, 2), nullable=False)
+    price: Mapped[float] = mapped_column(Numeric(12, 6), nullable=False)
     unit: Mapped[str] = mapped_column(String(20), nullable=False)
     currency: Mapped[str] = mapped_column(String(3), default="USD")
     effective_date: Mapped[date] = mapped_column(Date, nullable=False, index=True)
@@ -91,7 +91,7 @@ class IngredientPriceHistory(Base):
     # Relationships
     ingredient = relationship("Ingredient", back_populates="price_history")
 
-
+#This suggests the application has a concept of an ingredient that hasn't been cleanly mapped to the master ingredient list yet.
 class UnmappedIngredient(Base):
     __tablename__ = "unmapped_ingredients"
 

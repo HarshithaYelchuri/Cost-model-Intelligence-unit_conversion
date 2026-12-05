@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: cost-model-intelligence-api
+    runtime: docker
+    plan: free
+    branch: deploy
+    dockerfilePath: ./Backend/Dockerfile
+    dockerContext: ./Backend
+    healthCheckPath: /health
+    envVars:
+      - key: DATABASE_URL
+        sync: false
+      - key: SECRET_KEY
+        generateValue: true
+      - key: DEBUG
+        value: "false"
+      - key: CORS_ORIGINS
+        value: '["https://cost-model-intelligence.vercel.app"]'

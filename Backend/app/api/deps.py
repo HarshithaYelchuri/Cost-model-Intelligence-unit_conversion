@@ -8,20 +8,23 @@ from app.core.security import decode_access_token
 from app.database import get_db
 from app.models.user import User
 
+#deps.py contains FastAPI dependencies.
 security = HTTPBearer(auto_error=False)
 
-
+#Who is the currently logged-in user making this request
 async def get_current_user(
+    #Ask the HTTPBearer security dependency to extract the Authorization header.
     credentials: HTTPAuthorizationCredentials | None = Depends(security),
     db: AsyncSession = Depends(get_db),
 ) -> User:
     if credentials is None or not credentials.credentials:
+        #checks whether the request contains a token.
         raise HTTPException(
             status_code=status.HTTP_401_UNAUTHORIZED,
             detail="Not authenticated",
             headers={"WWW-Authenticate": "Bearer"},
         )
-
+    #This is your JWT verification step.
     payload = decode_access_token(credentials.credentials)
     if payload is None:
         raise HTTPException(
@@ -31,6 +34,7 @@ async def get_current_user(
         )
 
     user_id = payload.get("sub")
+    #if there is no sub then error:Because your application doesn't know which user the token belongs to
     if user_id is None:
         raise HTTPException(
             status_code=status.HTTP_401_UNAUTHORIZED,
@@ -40,6 +44,7 @@ async def get_current_user(
 
     result = await db.execute(select(User).where(User.id == UUID(user_id)))
     user = result.scalar_one_or_none()
+    #user not found in database
     if user is None:
         raise HTTPException(
             status_code=status.HTTP_401_UNAUTHORIZED,

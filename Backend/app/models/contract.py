@@ -90,8 +90,10 @@ class Contract(Base):
     end_date: Mapped[date] = mapped_column(Date, nullable=False)
     total_value: Mapped[float | None] = mapped_column(Numeric(15, 2))
     product_count: Mapped[int] = mapped_column(Integer, default=0)
+    
     ai_confidence: Mapped[int | None] = mapped_column(Integer)
     extracted_terms: Mapped[int] = mapped_column(Integer, default=0)
+    
     file_path: Mapped[str | None] = mapped_column(String(500))
     uploaded_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=lambda: datetime.now(timezone.utc))
     uploaded_by: Mapped[uuid.UUID | None] = mapped_column(ForeignKey("users.id", ondelete="SET NULL"))
@@ -135,7 +137,7 @@ class Contract(Base):
     parent_contract = relationship("Contract", remote_side=[id], foreign_keys=[parent_contract_id], backref="amendments")
     superseded_by = relationship("Contract", remote_side=[id], foreign_keys=[superseded_by_id], backref="supersedes")
 
-
+#stores extracted clauses seperately in contract_terms
 class ContractTerm(Base):
     __tablename__ = "contract_terms"
     __table_args__ = (
@@ -193,7 +195,7 @@ class ContractRawExtraction(Base):
 
     contract = relationship("Contract", back_populates="raw_extractions")
 
-
+#is used to prevent duplicate processing when the same upload request is submitted more than once.
 class ContractUploadIdempotency(Base):
     """Maps Idempotency-Key header to a contract created by POST /contracts/upload."""
 
@@ -209,7 +211,7 @@ class ContractUploadIdempotency(Base):
         DateTime(timezone=True), default=lambda: datetime.now(timezone.utc)
     )
 
-
+#The actual file can live in filesystem/blob storage while this table stores its metadata.
 class ContractDocument(Base):
     __tablename__ = "contract_documents"
 
@@ -244,7 +246,7 @@ class ContractExtractedIngredient(Base):
     extracted_name: Mapped[str] = mapped_column(String(255), nullable=False)
     line_category: Mapped[str | None] = mapped_column(String(100))
     extracted_code: Mapped[str | None] = mapped_column(String(50))
-    extracted_price: Mapped[float | None] = mapped_column(Numeric(10, 2))
+    extracted_price: Mapped[float | None] = mapped_column(Numeric(12, 6))
     extracted_unit: Mapped[str | None] = mapped_column(String(20))
     minimum_order_quantity: Mapped[float] = mapped_column(
         Numeric(15, 4),

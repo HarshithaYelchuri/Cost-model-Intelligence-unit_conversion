@@ -15,13 +15,13 @@ class UserCreate(BaseModel):
     timezone: Optional[str] = "UTC"
     password: Optional[str] = None
 
-
+#Change only the fields I provide
 class UserUpdate(BaseModel):
     email: Optional[EmailStr] = None
     name: Optional[str] = None
     role: Optional[str] = None
     department: Optional[str] = None
-    phone: Optional[str] = None
+    phone: Optional[str] = None    
     timezone: Optional[str] = None
     avatar: Optional[str] = None
     preferences: Optional[dict] = None
@@ -60,7 +60,7 @@ class UserResponse(BaseModel):
     preferences: Optional[dict] = None
     created_at: datetime
     last_login: Optional[datetime] = None
-
+    #You can construct this schema by reading attributes from an object.
     model_config = {"from_attributes": True}
 
 
